@@ -549,7 +549,7 @@ function renderTable(container, rows, type) {
     a.diff - b.diff || (+a.depot - +b.depot) || a.depot.localeCompare(b.depot)
   );
   const html = ['<table class="wo-table"><thead><tr>',
-    '<th>Depot</th><th>Fleet</th><th>Reg</th><th>Description</th><th>Status</th><th>Priority</th><th>Sched. Date</th><th>Signed</th><th>Completed</th><th>Days</th>',
+    '<th>Depot</th><th>Fleet</th><th>Reg</th><th>Description</th><th>Status</th><th>Priority</th><th>Sched. Date</th><th>' + (type === 'service' ? 'Service Completed' : 'Signed') + '</th><th>' + (type === 'service' ? 'Work Order Closed' : 'Completed') + '</th><th>Days</th>',
     '</tr></thead><tbody>'];
   sorted.forEach(r => {
     let daysText, daysClass;
